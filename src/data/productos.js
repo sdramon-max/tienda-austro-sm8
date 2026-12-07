@@ -62,4 +62,40 @@ export const productos = [
     descripcion: "Bolso tejido, resistente y perfecto para el mercado.",
     destacado: false,
   },
+  {
+    id: 7,
+    nombre: "Bolso artesanal",
+    categoria: "Bolsos",
+    precio: 15.0,
+    imagen: "/img/bolso.jpg",
+    descripcion: "Bolso artesanal tejido a mano.",
+    destacado: true,
+  },
+
+{
+    id: 8,
+    nombre: "Poncho de lana",
+    categoria: "Ropa",
+    precio: 20.0,
+    imagen: "/img/poncho.jpg",
+    descripcion: "Tejido en otavalo es comodo, ideal para climas frios.",
+    destacado: true,
+  },
+
+
+{
+    id: 9,
+    nombre: "Bufandas tejidas a mano",
+    categoria: "Accesorios",
+    precio: 10.0,
+    imagen: "/img/bufanda.jpg",
+    descripcion: "Bufandas tejidas a mano, ideal para el clima frio",
+    destacado: true,
+  },
+
+
+
+
+
+
 ];

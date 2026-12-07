@@ -1,10 +1,77 @@
+
 ---
-// Footer.astro · Pie de página
-// Se puede usar JavaScript en el frontmatter: aquí calculamos el año.
 const anio = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
-  <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  <div class="contenido">
+    <div class="informacion">
+      <h3>Tienda Austro</h3>
+      <p>Tu tienda de confianza en Cuenca.</p>
+    </div>
+
+    <div class="detalles">
+      <p>Precios en dólares · IVA 15 % incluido</p>
+      <p>Envíos dentro de Cuenca</p>
+    </div>
+  </div>
+
+  <div class="inferior">
+    <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  </div>
 </footer>
+
+<style>
+  .pie {
+    width: 100%;
+    background: #1e293b;
+    color: #ffffff;
+    margin-top: 50px;
+  }
+
+  .contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .informacion h3 {
+    font-size: 22px;
+    margin: 0 0 10px;
+    color: #f59e0b;
+  }
+
+  .informacion p,
+  .detalles p {
+    margin: 6px 0;
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+
+  .inferior {
+    border-top: 1px solid #475569;
+    text-align: center;
+    padding: 18px 15px;
+  }
+
+  .inferior p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .contenido {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .inferior p {
+      line-height: 1.6;
+    }
+  }
+</style>

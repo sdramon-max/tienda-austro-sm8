@@ -1,35 +1,115 @@
+
 ---
-// Header.astro · Encabezado con logo y menú de navegación
-// Astro.url.pathname nos dice en qué página estamos,
-// así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
-const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const rutaActual = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const enlaces = [
   { texto: "Inicio", href: "/" },
   { texto: "Productos", href: "/productos" },
+  { texto: "Nosotros", href: "/nosotros"},
 ];
 ---
 
 <header class="encabezado">
   <div class="barra">
     <a class="marca" href="/">
-      <img src="/favicon.svg" alt="" width="36" height="36" />
+      <img src= "/img/favicon.ico" alt= "Logo Tienda Austro" class="log" />
       <span>Tienda Austro</span>
     </a>
 
     <nav aria-label="Principal">
       <ul class="menu">
-        {
-          enlaces.map((enlace) => (
-            <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
-                {enlace.texto}
-              </a>
-            </li>
-          ))
-        }
+        {enlaces.map((enlace) => (
+          <li>
+            <a
+              href={enlace.href}
+              class:list={{ activo: rutaActual === enlace.href }}
+              aria-current={rutaActual === enlace.href ? "page" : undefined}
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
 </header>
+
+<style>
+  .encabezado {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .barra {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .marca img {
+    object-fit: contain;
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .menu a:hover,
+  .menu a.activo {
+    color: #d97706;
+  }
+
+  .menu a.activo {
+    font-weight: bold;
+  }
+
+  @media (max-width: 600px) {
+    .barra {
+      padding: 14px 16px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .marca {
+      font-size: 19px;
+    }
+
+    .menu {
+      gap: 18px;
+    }
+  }
+
+     .logo {
+     width: 50px;
+     height: 50;
+     objec-fit: contain;
+     }
+</style>

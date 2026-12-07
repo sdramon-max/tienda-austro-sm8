@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout title= "Nosotros | Tienda Austro">
+ <main class="nosotros">
+ <h1> Sobre nosotros </h1>
+
+ <p>
+ Somos una tienda emprendedora que ofrecesmos productos artesanales
+ hechos a mano, buscamos apoyar a la gente que hace este tipo de productos 
+ y poder llegar a mas personas con nuestra identidad </p>
+
+ <h2>¿Por que elejirnos?</h2>
+<section class="beneficios">
+ <Beneficio
+  titulo="Productos ecuatorianos"
+  icono="EC"
+  texto="Productos hechos en ecuador"
+/>
+<Beneficio
+ titulo="Apoyo para los artesanos"
+ icono="🤝"
+ texto="Ayudamos a personas con su emprendimiento pequeño"
+ />
+
+ <Beneficio
+ titulo="Calidad y Tradicion"
+ icono="⭐"
+ texto="Los productos son de calidad por sus tecnicas artesanales"
+ />
+ 
+ </section>
+ </main>
+ </Layout>
