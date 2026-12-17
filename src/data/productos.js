@@ -108,3 +108,4 @@ export function crearSlug(texto) {
 // new Set() elimina los duplicados: si agregas un producto con una
 // categoría nueva, aparece sola en la barra lateral.
 export const categorias = [...new Set(productos.map((p) => p.categoria))];
+

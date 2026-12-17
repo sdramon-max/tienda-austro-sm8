@@ -1,0 +1,80 @@
+---
+const artesanos = [
+  {
+    nombre: "Taller de paja toquilla",
+    ciudad: "Sígsig",
+    especialidad: "Sombreros de paja toquilla",
+  },
+  {
+    nombre: "Taller de filigrana",
+    ciudad: "Chordeleg",
+    especialidad: "Joyas artesanales",
+  },
+  {
+    nombre: "Taller de tejidos",
+    ciudad: "Gualaceo",
+    especialidad: "Textiles y prendas artesanales",
+  },
+];
+---
+
+<section class="seccion artesanos" id="artesanos">
+  <h2>Nuestros artesanos</h2>
+
+  <p class="descripcion">
+    Conoce algunos de los talleres y especialidades que inspiran nuestra tienda.
+  </p>
+
+  <div class="grilla-artesanos">
+    {
+      artesanos.map((artesano) => (
+        <article class="tarjeta-artesano">
+          <h3>{artesano.nombre}</h3>
+
+          <p>
+            <strong>Ciudad:</strong> {artesano.ciudad}
+          </p>
+
+          <p>
+            <strong>Especialidad:</strong> {artesano.especialidad}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .descripcion {
+    color: var(--suave);
+    margin: -8px 0 20px;
+  }
+
+  .grilla-artesanos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tarjeta-artesano {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .tarjeta-artesano h3 {
+    color: var(--principal);
+    margin-top: 0;
+  }
+
+  .tarjeta-artesano p {
+    margin: 8px 0;
+  }
+
+  @media (max-width: 800px) {
+    .grilla-artesanos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

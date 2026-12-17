@@ -1,0 +1,297 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  titulo="Contacto"
+  descripcion="Comunícate con Tienda Austro"
+>
+  <div class="contacto">
+
+    <!-- ENCABEZADO -->
+    <header class="titulo-contacto">
+      <p class="antetitulo">Estamos para ayudarte</p>
+      <h1>Contáctanos</h1>
+      <p>
+        Escríbenos si tienes dudas sobre nuestros productos
+        o pedidos.
+      </p>
+    </header>
+
+    <!-- PRIMERA SECCIÓN -->
+    <section class="panel escribenos">
+      <h2>Escríbenos</h2>
+
+      <form>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Escribe tu nombre"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="ejemplo@correo.com"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="asunto">Asunto</label>
+          <input
+            type="text"
+            id="asunto"
+            name="asunto"
+            placeholder="Motivo de tu mensaje"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            placeholder="Escribe tu mensaje..."
+            required
+          ></textarea>
+        </div>
+
+        <button class="boton" type="button">
+          Enviar mensaje
+        </button>
+      </form>
+
+      <p class="nota">
+        Formulario de contacto de demostración.
+      </p>
+    </section>
+
+    <!-- BARRA LATERAL -->
+    <aside class="panel lateral">
+      <h2>Información de contacto</h2>
+
+      <div class="dato">
+        <h3>Horario de atención</h3>
+        <p>Lunes a sábado</p>
+        <p>9:00 a 18:00</p>
+      </div>
+
+      <div class="dato">
+        <h3>Ubicación</h3>
+        <p>Cuenca, Ecuador.</p>
+      </div>
+
+      <div class="dato">
+        <h3>Redes sociales</h3>
+        <p>Instagram</p>
+        <p>Facebook</p>
+      </div>
+    </aside>
+
+    <!-- SEGUNDA SECCIÓN -->
+    <section class="panel preguntas">
+      <h2>Preguntas frecuentes</h2>
+
+      <article class="pregunta">
+        <h3>¿Cómo puedo comprar un producto?</h3>
+        <p>
+          Revisa nuestro catálogo, elige el producto
+          que te interesa y escríbenos para consultar
+          su disponibilidad.
+        </p>
+      </article>
+
+      <article class="pregunta">
+        <h3>¿Realizan envíos a domicilio?</h3>
+        <p>
+          Sí, realizamos envíos dentro de Cuenca.
+          El envío es gratis en compras desde $50.
+        </p>
+      </article>
+
+      <article class="pregunta">
+        <h3>¿Qué métodos de pago aceptan?</h3>
+        <p>
+          Puedes pagar mediante transferencia,
+          tarjeta o efectivo contra entrega.
+        </p>
+      </article>
+    </section>
+
+  </div>
+</Layout>
+
+<style>
+  /* DISTRIBUCIÓN GENERAL */
+  .contacto {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(230px, 0.8fr);
+
+    grid-template-areas:
+      "titulo titulo"
+      "escribenos lateral"
+      "preguntas lateral";
+
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contacto > * {
+    min-width: 0;
+  }
+
+  /* ÁREAS DEL GRID */
+  .titulo-contacto {
+    grid-area: titulo;
+  }
+
+  .escribenos {
+    grid-area: escribenos;
+  }
+
+  .lateral {
+    grid-area: lateral;
+  }
+
+  .preguntas {
+    grid-area: preguntas;
+  }
+
+  /* TÍTULO */
+  .titulo-contacto h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 5vw, 2.7rem);
+  }
+
+  .titulo-contacto p:last-child {
+    color: var(--suave);
+  }
+
+  .antetitulo {
+    color: var(--principal);
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  /* TARJETAS */
+  .panel {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+    min-width: 0;
+  }
+
+  .panel h2 {
+    margin-top: 0;
+  }
+
+  /* FORMULARIO */
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .campo label {
+    font-weight: 600;
+  }
+
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #d6cec4;
+    border-radius: 9px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+  }
+
+  .campo textarea {
+    resize: vertical;
+  }
+
+  .nota {
+    color: var(--suave);
+    font-size: 0.85rem;
+  }
+
+  /* INFORMACIÓN LATERAL */
+  .dato {
+    padding: 14px 0;
+    border-bottom: 1px solid #eee5da;
+  }
+
+  .dato:last-child {
+    border-bottom: none;
+  }
+
+  .dato h3 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+
+  .dato p {
+    color: var(--suave);
+    margin: 4px 0;
+  }
+
+  /* PREGUNTAS FRECUENTES */
+  .pregunta {
+    padding: 14px 0;
+    border-bottom: 1px solid #eee5da;
+  }
+
+  .pregunta:last-child {
+    border-bottom: none;
+  }
+
+  .pregunta h3 {
+    font-size: 1rem;
+  }
+
+  .pregunta p {
+    color: var(--suave);
+    overflow-wrap: anywhere;
+  }
+
+  /* DISEÑO PARA CELULARES */
+  @media (max-width: 800px) {
+    .contacto {
+      grid-template-columns: minmax(0, 1fr);
+
+      grid-template-areas:
+        "titulo"
+        "escribenos"
+        "lateral"
+        "preguntas";
+
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .panel {
+      padding: 18px;
+    }
+  }
+</style>
