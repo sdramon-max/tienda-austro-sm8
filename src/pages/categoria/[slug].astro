@@ -1,8 +1,5 @@
 
 ---
-// categoria/[slug].astro · UNA plantilla → UNA página por categoría
-// /categoria/sombreros · /categoria/ceramica · /categoria/joyeria ...
-
 import Layout from "../../layouts/Layout.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import Sidebar from "../../components/Sidebar.astro";
@@ -17,6 +14,76 @@ export function getStaticPaths() {
   }));
 }
 
+// Recibir la categoría seleccionada
 const { categoria } = Astro.props;
-const deEsta = productos.filter((p) => p.categoria === categoria);
+
+// Filtrar los productos de esa categoría
+const deEsta = productos.filter(
+  (p) => p.categoria === categoria
+);
+
+const slugActual = crearSlug(categoria);
 ---
+
+<Layout titulo={categoria} descripcion={`Productos de ${categoria} artesanales del Austro ecuatoriano`}>
+
+  <Migas
+    pasos={[
+      { texto: "Inicio", href: "/" },
+      { texto: "Productos", href: "/productos" },
+      { texto: categoria },
+    ]}
+  />
+
+  <section class="catalogo-categoria">
+
+    <Sidebar activa={slugActual} />
+
+    <div class="contenido-categoria">
+
+      <h1>{categoria}</h1>
+
+      <p class="contador">
+        {deEsta.length} productos disponibles en esta categoría.
+      </p>
+
+      {deEsta.length > 0 ? (
+        <div class="grilla">
+          {deEsta.map((producto) => (
+            <ProductCard {...producto} />
+          ))}
+        </div>
+      ) : (
+        <p>No hay productos disponibles en esta categoría.</p>
+      )}
+
+    </div>
+
+  </section>
+
+</Layout>
+
+<style>
+  .catalogo-categoria {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  .contenido-categoria h1 {
+    font-size: 2rem;
+    margin: 0 0 10px;
+  }
+
+  .contador {
+    color: var(--suave);
+    margin-bottom: 25px;
+  }
+
+  @media (max-width: 800px) {
+    .catalogo-categoria {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
