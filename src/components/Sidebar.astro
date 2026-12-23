@@ -2,6 +2,7 @@
 // Sidebar.astro · Barra lateral del catálogo (<aside>)
 // Contenido complementario: categorías, promoción y atención al cliente.
 import { productos, categorias, crearSlug } from "../data/productos.js";
+const { activa = "" } = Astro.props;
 ---
 
 <aside class="lateral" aria-label="Categorías y promociones">
@@ -11,7 +12,10 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
       {
         categorias.map((cat) => (
           <li>
-            <a href={`#${crearSlug(cat)}`}>
+            <a
+  href={`/categoria/${crearSlug(cat)}`}
+  class:activo={crearSlug(cat) === activa}
+>
               {cat}
               <span class="cuenta">{productos.filter((p) => p.categoria === cat).length}</span>
             </a>
@@ -78,7 +82,11 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
     background: var(--paja);
     color: var(--principal);
   }
-
+li a.activo {
+  background: var(--paja);
+  color: var(--principal);
+  font-weight: 700;
+}
   .cuenta {
     background: var(--paja);
     color: var(--principal);

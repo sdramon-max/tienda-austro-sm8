@@ -1,0 +1,29 @@
+// producto/[id].astro · UNA plantilla → UNA página por producto
+// /producto/1 · /producto/2 · ... · /producto/6
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, crearSlug } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto, i) => ({
+    // OJO: los params SIEMPRE son texto → String(producto.id)
+    params: { id: String(producto.id) },
+    props: {
+      producto,
+      // Para navegar al anterior y al siguiente (null si no hay)
+      anterior: productos[i - 1] ?? null,
+      siguiente: productos[i + 1] ?? null,
+    },
+  }));
+}
+
+const { producto, anterior, siguiente } = Astro.props;
+const slugCategoria = crearSlug(producto.categoria);
+const sinIva = producto.precio / 1.15;
+
+// "Te puede interesar": otros productos, primero los de la misma categoría
+const relacionados = productos
+  .filter((p) => p.id !== producto.id)
+  .sort((a, b) => (b.categoria === producto.categoria) - (a.categoria === producto.categoria))
+  .slice(0, 3);

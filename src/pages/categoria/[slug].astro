@@ -1,0 +1,22 @@
+
+---
+// categoria/[slug].astro · UNA plantilla → UNA página por categoría
+// /categoria/sombreros · /categoria/ceramica · /categoria/joyeria ...
+
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, categorias, crearSlug } from "../../data/productos.js";
+
+// Crear una página por cada categoría
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: { slug: crearSlug(categoria) },
+    props: { categoria },
+  }));
+}
+
+const { categoria } = Astro.props;
+const deEsta = productos.filter((p) => p.categoria === categoria);
+---

@@ -6,6 +6,7 @@ import { productos, categorias, crearSlug } from "../../data/productos.js";
 // Para cada categoría: su nombre, su slug, cuántos productos tiene y una imagen
 const tarjetas = categorias.map((nombre) => {
   const deEsta = productos.filter((p) => p.categoria === nombre);
+
   return {
     nombre,
     slug: crearSlug(nombre),
@@ -20,7 +21,7 @@ const tarjetas = categorias.map((nombre) => {
   <div class="categorias">
     {
       tarjetas.map((cat) => (
-        <a class="categoria" href={`/productos#${cat.slug}`}>
+        <a class="categoria" href={`/categoria/${cat.slug}`}>
           <img src={cat.imagen} alt="" width="400" height="300" loading="lazy" />
           <span class="nombre">{cat.nombre}</span>
           <span class="cantidad">
@@ -31,6 +32,7 @@ const tarjetas = categorias.map((nombre) => {
     }
   </div>
 </section>
+
 
 <style>
   /* Grid de columnas más pequeñas que el catálogo: mínimo 170px */

@@ -7,6 +7,7 @@ const enlaces = [
   { texto: "Productos", href: "/productos" },
   { texto: "Nosotros", href: "/nosotros"},
   { texto: "Contacto", href: "/contacto" },
+  { texto: "menuprincipal", href: "/esActivo" },
 ];
 ---
 
@@ -33,6 +34,16 @@ const enlaces = [
       </ul>
     </nav>
   </div>
+  <script>
+  const boton = document.querySelector(".boton-menu");
+  const menu = document.querySelector("#menu-principal");
+
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    boton.setAttribute("aria-expanded", String(!abierto));
+    menu?.classList.toggle("abierto", !abierto);
+  });
+</script>
 </header>
 
 <style>

@@ -5,10 +5,13 @@ import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
 import Sidebar from "../components/Sidebar.astro";
 import { productos, categorias, crearSlug } from "../data/productos.js";
+import Migas from "../components/Migas.astro";
 ---
 
 <Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
+  <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
   <div class="catalogo">
+
     <header class="titulo-catalogo">
       <h1>Catálogo</h1>
       <p class="contador">Mostrando {productos.length} productos en {categorias.length} categorías</p>
