@@ -1,8 +1,5 @@
+
 ---
-// Migas.astro · Migas de pan (breadcrumbs)
-// Muestran dónde estás dentro del sitio: Inicio › Cerámica › Jarrón
-// Recibe un arreglo de pasos: [{ texto, href }, ...]
-// El ÚLTIMO paso es la página actual: va sin enlace.
 const { pasos = [] } = Astro.props;
 ---
 
@@ -34,7 +31,6 @@ const { pasos = [] } = Astro.props;
     color: var(--suave);
   }
 
-  /* El separador › se dibuja con CSS, no se escribe en el HTML */
   .migas li + li::before {
     content: "›";
     margin-right: 4px;

@@ -1,0 +1,143 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+
+import {
+  productos,
+  categorias,
+  crearSlug
+} from "../../data/productos.js";
+
+// Generar una página para cada categoría
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: {
+      slug: crearSlug(categoria),
+    },
+    props: {
+      categoria,
+      productosCategoria: productos.filter(
+        (producto) => producto.categoria === categoria
+      ),
+    },
+  }));
+}
+
+// Recibir los datos de la categoría
+const { categoria, productosCategoria } = Astro.props;
+
+const slugCategoria = crearSlug(categoria);
+---
+
+<Layout
+  titulo={categoria}
+  descripcion={`Productos de la categoría ${categoria} de Tienda Austro`}
+>
+  <Migas
+    pasos={[
+      { texto: "Inicio", href: "/" },
+      { texto: "Productos", href: "/productos" },
+      { texto: categoria },
+    ]}
+  />
+
+  <div class="catalogo-categoria">
+
+    <header class="titulo">
+      <h1>{categoria}</h1>
+      <p>
+        Encuentra nuestros productos de la categoría {categoria}.
+      </p>
+      <span>
+        {productosCategoria.length} productos disponibles
+      </span>
+    </header>
+
+    <Sidebar activa={slugCategoria} />
+
+    <main class="contenido">
+      <div class="grilla">
+        {productosCategoria.map((producto) => (
+          <ProductCard {...producto} />
+        ))}
+      </div>
+    </main>
+
+  </div>
+
+  <a href="/productos" class="volver">
+    ← Volver al catálogo
+  </a>
+
+</Layout>
+
+<style>
+  .catalogo-categoria {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-areas:
+      "titulo titulo"
+      "lateral contenido";
+    gap: 20px 32px;
+    align-items: start;
+  }
+
+  .titulo {
+    grid-area: titulo;
+    margin-bottom: 10px;
+  }
+
+  .titulo h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  .titulo p {
+    color: var(--suave);
+  }
+
+  .titulo span {
+    color: var(--principal);
+    font-weight: 700;
+  }
+
+  .catalogo-categoria :global(.lateral) {
+    grid-area: lateral;
+  }
+
+  .contenido {
+    grid-area: contenido;
+    min-width: 0;
+  }
+
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .volver {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--principal);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  @media (max-width: 800px) {
+    .catalogo-categoria {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "titulo"
+        "lateral"
+        "contenido";
+    }
+
+    .grilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

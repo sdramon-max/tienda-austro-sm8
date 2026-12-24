@@ -1,3 +1,4 @@
+
 ---
 import Layout from "../layouts/Layout.astro";
 import Migas from "../components/Migas.astro";
@@ -8,12 +9,14 @@ import Migas from "../components/Migas.astro";
   descripcion="Comunícate con Tienda Austro"
 >
   <div class="contacto">
-<Migas
-  pasos={[
-    { texto: "Inicio", href: "/" },
-    { texto: "Contacto" },
-  ]}
-/>
+
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Contacto" },
+      ]}
+    />
+
     <!-- ENCABEZADO -->
     <header class="titulo-contacto">
       <p class="antetitulo">Estamos para ayudarte</p>
@@ -148,6 +151,7 @@ import Migas from "../components/Migas.astro";
       minmax(230px, 0.8fr);
 
     grid-template-areas:
+      "migas migas"
       "titulo titulo"
       "escribenos lateral"
       "preguntas lateral";
@@ -157,14 +161,16 @@ import Migas from "../components/Migas.astro";
     width: 100%;
     min-width: 0;
   }
-.contacto > .migas {
-  grid-column: 1 / -1;
-}
+
   .contacto > * {
     min-width: 0;
   }
 
   /* ÁREAS DEL GRID */
+  .contacto > .migas {
+    grid-area: migas;
+  }
+
   .titulo-contacto {
     grid-area: titulo;
   }
@@ -288,6 +294,7 @@ import Migas from "../components/Migas.astro";
       grid-template-columns: minmax(0, 1fr);
 
       grid-template-areas:
+        "migas"
         "titulo"
         "escribenos"
         "lateral"
