@@ -1,21 +1,5 @@
 ---
-const artesanos = [
-  {
-    nombre: "Taller de paja toquilla",
-    ciudad: "Sígsig",
-    especialidad: "Sombreros de paja toquilla",
-  },
-  {
-    nombre: "Taller de filigrana",
-    ciudad: "Chordeleg",
-    especialidad: "Joyas artesanales",
-  },
-  {
-    nombre: "Taller de tejidos",
-    ciudad: "Gualaceo",
-    especialidad: "Textiles y prendas artesanales",
-  },
-];
+import { artesanos } from "../../data/artesanos.js";
 ---
 
 <section class="seccion artesanos" id="artesanos">
@@ -28,9 +12,11 @@ const artesanos = [
   <div class="grilla-artesanos">
     {
       artesanos.map((artesano) => (
-        <article class="tarjeta-artesano">
+        <a
+  class="tarjeta-artesano"
+  href={`/artesano/${artesano.slug}`}
+>
           <h3>{artesano.nombre}</h3>
-
           <p>
             <strong>Ciudad:</strong> {artesano.ciudad}
           </p>
@@ -38,7 +24,7 @@ const artesanos = [
           <p>
             <strong>Especialidad:</strong> {artesano.especialidad}
           </p>
-        </article>
+        </a>
       ))
     }
   </div>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 ---
 
 <Layout
@@ -7,7 +8,12 @@ import Layout from "../layouts/Layout.astro";
   descripcion="Comunícate con Tienda Austro"
 >
   <div class="contacto">
-
+<Migas
+  pasos={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Contacto" },
+  ]}
+/>
     <!-- ENCABEZADO -->
     <header class="titulo-contacto">
       <p class="antetitulo">Estamos para ayudarte</p>
@@ -151,7 +157,9 @@ import Layout from "../layouts/Layout.astro";
     width: 100%;
     min-width: 0;
   }
-
+.contacto > .migas {
+  grid-column: 1 / -1;
+}
   .contacto > * {
     min-width: 0;
   }

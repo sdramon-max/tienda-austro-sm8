@@ -72,7 +72,7 @@ export const productos = [
     destacado: true,
   },
 
-{
+  {
     id: 8,
     nombre: "Poncho de lana",
     categoria: "Ropa",
@@ -83,7 +83,7 @@ export const productos = [
   },
 
 
-{
+  {
     id: 9,
     nombre: "Bufandas tejidas a mano",
     categoria: "Accesorios",
@@ -92,7 +92,24 @@ export const productos = [
     descripcion: "Bufandas tejidas a mano, ideal para el clima frio",
     destacado: true,
   },
-
+  {
+    id: 10,
+    nombre: "Collar de tagua ",
+    categoria: "Collar",
+    precio: 10.0,
+    imagen: "/img/Collar de tagua.jpg",
+    descripcion: "Collar artesanal elaborado con semillas de tagua",
+    destacado: true,
+  },
+  {
+    id: 11,
+    nombre: "Gorro de frio",
+    categoria: "Ropa",
+    precio: 5.0,
+    imagen: "/img/gorro.jpg",
+    descripcion: "Gorro tejido a mano para clomas frios",
+    destacado: true,
+  },
 ];
 // Convierte un texto en un "slug" para usarlo como id o ruta:
 // "Cerámica" → "ceramica" · "Joyería" → "joyeria"
